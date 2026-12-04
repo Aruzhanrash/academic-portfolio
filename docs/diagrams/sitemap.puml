@@ -1,0 +1,45 @@
+@startuml
+title Portfolio sitemap — retrospective
+skinparam monochrome true
+skinparam shadowing false
+skinparam linetype ortho
+!pragma layout smetana
+top to bottom direction
+
+rectangle "Single portfolio document" {
+  rectangle "Sticky header\nDesktop links / compact menu\nEN / KZ / RU" as Nav
+  rectangle "Home\n<U+0023>top (page shell)" as Home
+  rectangle "About Me\n<U+0023>about" as About
+  rectangle "Academic Timeline\n<U+0023>academics" as Timeline
+  rectangle "Academic Edit\n<U+0023>academic-edit" as Catalogue
+  rectangle "Technical Skills\n<U+0023>skills" as Skills
+  rectangle "Selected Work\n<U+0023>work" as Work
+  rectangle "Beyond Academics\n<U+0023>interests" as Activities
+  rectangle "What's Next?\n<U+0023>plans" as Plans
+  rectangle "Contact and privacy\n<U+0023>contact" as Contact
+}
+
+Nav --> Home : Home
+Nav --> About : About
+Nav --> Catalogue : Education
+Nav --> Skills : Skills
+Nav --> Work : Projects
+Nav --> Activities : Activities
+Nav --> Plans : Future Plans
+Nav --> Contact : Contact
+Home --> About : Explore the portfolio
+About -[hidden]down-> Timeline
+Timeline --> Catalogue : Academic Edit
+Contact ..> Home : Back to top
+
+legend bottom
+  The wordmark also targets #top. The skip link targets #main.
+  Selected Work links out to OOP on GitHub and the Smart Campus demo.
+  Contact opens an email draft.
+endlegend
+
+note bottom of Timeline
+  The timeline follows About in the document.
+  It has an anchor but no header link.
+end note
+@enduml

@@ -1,0 +1,43 @@
+@startsalt
+{
+{+
+<b>Desktop wireframe — retrospective
+{+
+ Rashit Aruzhan | Home · About · Education · Skills · Projects · Activities · Future Plans · Contact | EN · KZ · RU
+}
+{+
+ <b>Home — introduction and Explore link | [ Portrait ]
+ KBTU · Third year · Almaty | .
+}
+{+
+ <b>About Me | <b>Academic Timeline
+ Biography and interests | School and KBTU · Academic Edit link
+}
+{+
+ <b>Academic Edit
+ { [1] | [2] | [3] | [4] | [5 current] | [6 upcoming] }
+ Selected semester course list
+}
+{+
+ <b>Technical Skills
+ Five skill groups arranged in a three-column grid
+}
+{+
+ <b>Selected Work | Expense Tracker description
+ . | OOP project and GitHub link
+ . | Smart Campus project and demo link
+}
+{+
+ <b>Beyond Academics | . | .
+ Theatre photo + text | Concert photo + text | Education icon + independent learning
+}
+{+
+ <b>What's Next?
+ Introduction + six roadmap cards in a three-column grid
+}
+{+
+ <b>Contact · university email · privacy statement | Back to top
+}
+}
+}
+@endsalt

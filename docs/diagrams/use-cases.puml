@@ -1,0 +1,35 @@
+@startuml
+title Portfolio use cases — retrospective
+left to right direction
+skinparam monochrome true
+skinparam shadowing false
+!pragma layout smetana
+actor Visitor as V
+actor "Portfolio owner" as O
+
+rectangle "Public portfolio (browser)" {
+  usecase "Read the portfolio" as Browse
+  usecase "Navigate to a section" as Navigate
+  usecase "Switch language" as Language
+  usecase "Browse courses by semester" as Courses
+  usecase "Open a project link" as Projects
+  usecase "Open an email draft" as Email
+}
+rectangle "Local source and build workflow" {
+  usecase "Edit portfolio records and\ntranslated interface text" as Edit
+  usecase "Build static release files" as Build
+}
+
+V -- Browse
+V -- Navigate
+V -- Language
+V -- Courses
+V -- Projects
+V -- Email
+O -- Edit
+O -- Build
+note bottom of Edit
+  The owner edits project files directly.
+  There is no browser editing interface.
+end note
+@enduml

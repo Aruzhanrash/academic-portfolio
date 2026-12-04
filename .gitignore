@@ -1,0 +1,46 @@
+# Dependencies, caches and generated output
+node_modules/
+.npm-cache/
+.cache/
+.vite/
+dist/
+dist-ssr/
+build/
+coverage/
+*.tsbuildinfo
+*.log
+.DS_Store
+
+# Local environment and credentials
+.env
+.env.*
+!.env.example
+.npmrc
+.aws/
+.ssh/
+credentials
+credentials.*
+secrets/
+secrets.*
+*.key
+*.pem
+*.p12
+*.pfx
+*.jks
+id_rsa*
+id_ed25519*
+
+# Local drafts and backup archives
+*.local
+*.draft
+*.draft.*
+drafts/
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.tar.bz2
+*.tar.xz
+*.7z
+*.rar
+*.gz

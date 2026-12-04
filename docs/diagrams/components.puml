@@ -1,0 +1,50 @@
+@startuml
+title Portfolio components and dependencies — retrospective
+skinparam monochrome true
+skinparam shadowing false
+skinparam componentStyle uml2
+!pragma layout smetana
+top to bottom direction
+
+artifact "index.html" as Entry
+package "Browser portfolio (React)" {
+  component "App\nmain.tsx" as App
+  component "AcademicCatalogue" as Catalogue
+  component "TechnicalSkills" as Skills
+  component "SelectedWork" as Work
+  component "Interests" as Activities
+  component "FuturePlans" as Plans
+  component "Icon" as Icon
+}
+artifact "copy.ts\nInterface, metadata, language codes" as Copy
+artifact "portfolio.ts\nLocalized records and media references" as Records
+artifact "Browser localStorage\nportfolio-language" as Storage
+artifact "Local photo assets\nPortrait and volunteering WebP" as Photos
+artifact "Local logos and favicon\npublic/" as Public
+artifact "Compiled styles and local fonts\nstyles.css + Tailwind + Fontsource" as Styles
+
+Entry ..> App : loads bundled entry
+App ..> Catalogue : renders
+App ..> Skills : renders
+App ..> Work : renders
+App ..> Activities : renders
+App ..> Plans : renders
+Work ..> Icon : terminal
+Activities ..> Icon : education
+App ..> Copy : selects copy[language]
+App ..> Records : profile, courses, email
+App ..> Storage : reads / writes language
+App ..> Styles : imports
+Catalogue ..> Records : semesters and future courses
+Skills ..> Records : technical skills
+Work ..> Records : projects and semesters
+Activities ..> Records : activities
+Plans ..> Records : future roadmap
+Records ..> Photos : imports
+Skills ..> Public : logos
+Entry ..> Public : favicon
+note right of App
+  App passes language and selected
+  interface text to section components.
+end note
+@enduml
