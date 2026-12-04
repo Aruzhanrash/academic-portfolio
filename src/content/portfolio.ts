@@ -35,7 +35,7 @@ interface Project {
   technologies?: string[]
   gallery?: ImageAsset[]
   terminal?: boolean
-  link?: { kind: 'github' | 'demo'; url: string }
+  link?: { kind: 'github' | 'demo'; url: string; status?: 'maintenance' }
 }
 
 interface Portfolio {
@@ -72,8 +72,8 @@ export const upcomingCourses = [
 export const portfolio: Portfolio = {
   introduction: l(
     'I’m Rashit Aruzhan, a third-year Information Systems student at KBTU in Almaty.',
-    'Мен Рашит Аружанмын. Алматыдағы ҚБТУ-да «Ақпараттық жүйелер» мамандығы бойынша үшінші курста оқимын.',
-    'Я Рашит Аружан, учусь на третьем курсе КБТУ в Алматы по специальности «Информационные системы».',
+    'Мен Рашит Аружанмын. Алматыдағы KBTU-да «Ақпараттық жүйелер» мамандығы бойынша үшінші курста оқимын.',
+    'Я Рашит Аружан, учусь на третьем курсе KBTU в Алматы по специальности «Информационные системы».',
   ),
   biography: [
     l(
@@ -98,7 +98,7 @@ export const portfolio: Portfolio = {
       description: l('Secondary Education', 'Орта білім', 'Среднее образование'),
     },
     {
-      title: l('Kazakh-British Technical University (KBTU)', 'Қазақстан-Британ техникалық университеті (ҚБТУ)', 'Казахстанско-Британский технический университет (КБТУ)'),
+      title: l('Kazakh-British Technical University (KBTU)', 'Қазақстан-Британ техникалық университеті (KBTU)', 'Казахстанско-Британский технический университет (KBTU)'),
       date: l('2024–Present', '2024 жылдан бері', '2024 — настоящее время'),
       description: l('Bachelor’s Degree in Information Systems · Third year', 'Ақпараттық жүйелер бакалавриаты · Үшінші курс', 'Бакалавриат по информационным системам · Третий курс'),
     },
@@ -238,8 +238,8 @@ export const portfolio: Portfolio = {
       semester: 5,
       description: l(
         'An academic web prototype that checks classroom availability for selected time intervals using predefined booking rules. It runs on demonstration data and is unaffiliated with KBTU’s room booking services.',
-        'Таңдалған уақыт аралығында аудиторияның бос екенін алдын ала белгіленген брондау ережелері бойынша тексеретін оқу веб-прототипі. Ол демонстрациялық деректермен жұмыс істейді және ҚБТУ-дың аудитория брондау қызметтеріне қатысы жоқ.',
-        'Учебный веб-прототип для проверки доступности аудиторий в выбранные интервалы по заданным правилам бронирования. Он работает на демонстрационных данных и не связан со службами бронирования КБТУ.',
+        'Таңдалған уақыт аралығында аудиторияның бос екенін алдын ала белгіленген брондау ережелері бойынша тексеретін оқу веб-прототипі. Ол демонстрациялық деректермен жұмыс істейді және KBTU-дың аудитория брондау қызметтеріне қатысы жоқ.',
+        'Учебный веб-прототип для проверки доступности аудиторий в выбранные интервалы по заданным правилам бронирования. Он работает на демонстрационных данных и не связан со службами бронирования KBTU.',
       ),
       details: [
         l('Room availability checking', 'Аудиторияның бос екенін тексеру', 'Проверка доступности аудиторий'),
@@ -250,7 +250,7 @@ export const portfolio: Portfolio = {
       ],
       technologies: ['React', 'TypeScript', 'Vite', 'Vitest'],
       gallery: [],
-      link: { kind: 'demo', url: 'https://smart-campus-room-av-90qp.bolt.host' },
+      link: { kind: 'demo', url: 'https://smart-campus-room-av-90qp.bolt.host', status: 'maintenance' },
     },
   ],
   email: 'ar_rashit@kbtu.kz',
@@ -300,8 +300,8 @@ export const activities = [
     title: l('Theatre Volunteering', 'Театрдағы еріктілік', 'Волонтёрство в театре'),
     description: l(
       'As part of my Volunteering course at KBTU, I participated in volunteer activities at theatre events in Almaty.',
-      'ҚБТУ-дағы «Еріктілік» пәні аясында Алматыдағы театр іс-шараларына ерікті ретінде қатыстым.',
-      'В рамках курса «Волонтёрство» в КБТУ я участвовала в театральных мероприятиях Алматы в качестве волонтёра.',
+      'KBTU-дағы «Еріктілік» пәні аясында Алматыдағы театр іс-шараларына ерікті ретінде қатыстым.',
+      'В рамках курса «Волонтёрство» в KBTU я участвовала в театральных мероприятиях Алматы в качестве волонтёра.',
     ),
   },
   {

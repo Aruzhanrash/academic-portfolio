@@ -72,3 +72,11 @@ The owner reported these checks on the [public portfolio](https://aruzhanrash.in
 | HM-09 | Contact email link works | Contact link worked | PASS |
 
 The owner reviewed the three translations. She also reported a separate independent Safari-on-iPhone session with a positive overall result. The reported screenshots show the academic catalogue and mobile navigation. Original screenshot files, iPhone model, Safari version and a step-by-step test record were not available for review. This session is recorded as qualitative evidence outside the nine manual checks. Smart Campus availability is tracked separately in TC-16.
+
+## v1.0.1 release verification
+
+The final ZIP was prepared from a fresh clean install and production build using Vite 7.3.8. The 26-file output matched the previously tested content fingerprint. The ZIP inventory and each extracted file matched the generated production directory. The npm registry audit reported zero known vulnerabilities. Targeted scans found no credential patterns, private transcript, instructor draft, or obsolete Expense Tracker link in the build. [Deployment artifact](T8_Deployment_Release.md#v101-production-artifact)
+
+The final browser rerun passed all 16 checks, including TC-01 through TC-14 and two review-specific checks for localized maintenance copy, KBTU branding, and the multilingual no-script notice. Chrome passed all 18 locale and viewport combinations and the three desktop axe scans. WebKit passed its desktop and mobile checks. The development server returned HTTP 403 for all seven protected paths and HTTP 200 for the normal controls. [Final browser results](evidence/v1.0.1-browser-regression.json)
+
+The original 18-case acceptance suite remains **17 passed, one failed**. TC-16 is the external Smart Campus maintenance page observed during candidate verification. This release was prepared locally for InfinityFree. Hosted v1.0.1 checks are pending the owner's upload.

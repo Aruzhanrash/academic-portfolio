@@ -1,0 +1,82 @@
+[
+  {
+    "id": "TC-01",
+    "status": "PASS",
+    "actual": "Introduction, KBTU Information Systems, previous school and loaded portrait."
+  },
+  {
+    "id": "TC-02",
+    "status": "PASS",
+    "actual": "All three sets of headings, navigation, actual lang, UTF-8 and metadata rendered; 35 course entries populated in each locale."
+  },
+  {
+    "id": "TC-03",
+    "status": "PASS",
+    "actual": "KZ persisted through reload as kk, including Kazakh title and description."
+  },
+  {
+    "id": "TC-04",
+    "status": "PASS",
+    "actual": "All eight anchors navigated, highlighted and retained sticky header."
+  },
+  {
+    "id": "TC-05",
+    "status": "PASS",
+    "actual": "Keyboard opened menu, Escape returned focus, Tab/Enter opened Projects and moved focus; menu closed and Projects marked current."
+  },
+  {
+    "id": "TC-06",
+    "status": "PASS",
+    "actual": "Semester 5 initial; ArrowRight selected Semester 6; six 5-ECTS courses, 30 total, no instructor shown."
+  },
+  {
+    "id": "TC-07",
+    "status": "PASS",
+    "actual": "Three projects, two approved destinations, prototype disclaimer and no Expense Tracker link."
+  },
+  {
+    "id": "TC-08",
+    "status": "PASS",
+    "actual": "Two volunteering entries, independent learning and six separate roadmap groups."
+  },
+  {
+    "id": "TC-09",
+    "status": "PASS",
+    "actual": "University mailto and updated privacy statement; no form."
+  },
+  {
+    "id": "TC-10",
+    "status": "PASS",
+    "actual": "18 locale/width combinations, 320–1440 px; no overflow and desktop controls did not overlap."
+  },
+  {
+    "id": "TC-11",
+    "status": "PASS",
+    "actual": "Zero axe violations in three desktop locale scans; reduced motion disables smooth scroll."
+  },
+  {
+    "id": "TC-12",
+    "status": "PASS",
+    "actual": "Denied storage fell back to English; switching still worked without uncaught error."
+  },
+  {
+    "id": "TC-13",
+    "status": "PASS",
+    "actual": "14 local images loaded, photo alt text present, no runtime or HTTP errors in Chrome."
+  },
+  {
+    "id": "CR-01/04",
+    "status": "PASS",
+    "actual": "All three localized notices, official abbreviation, approved demo target and link-free Expense Tracker verified."
+  },
+  {
+    "id": "CR-07",
+    "status": "PASS",
+    "actual": "All three tagged fallback paragraphs visible with JavaScript disabled."
+  },
+  {
+    "id": "TC-14",
+    "status": "PASS",
+    "actual": "WebKit passed KZ, mobile navigation, Semester 6 and layout at 390 and 1440 px."
+  }
+]

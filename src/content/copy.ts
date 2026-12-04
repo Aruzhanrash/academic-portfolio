@@ -54,7 +54,12 @@ const labels = {
   workIntro: ['Three academic projects from my Information Systems studies.', 'Ақпараттық жүйелер мамандығы бойынша үш оқу жобасы.', 'Три учебных проекта по информационным системам.'],
   project: ['Project', 'Жоба', 'Проект'],
   github: ['View on GitHub', 'GitHub-та қарау', 'Посмотреть на GitHub'],
-  demo: ['View Live Demo', 'Демонстрацияны ашу', 'Открыть демоверсию'],
+  demo: ['View demo', 'Демонстрацияны ашу', 'Открыть демоверсию'],
+  maintenance: [
+    'The external demo is temporarily unavailable due to maintenance.',
+    'Сыртқы демо нұсқа техникалық жұмыстарға байланысты уақытша қолжетімсіз.',
+    'Внешняя демоверсия временно недоступна из-за технических работ.',
+  ],
   gallery: ['Project screenshots', 'Жоба скриншоттары', 'Скриншоты проекта'],
   beyond: ['Beyond Academics', 'Оқудан тыс', 'Вне учёбы'],
   beyondIntro: ['Learning and growing beyond the classroom.', 'Сабақтан тыс білім алу және даму.', 'Учёба и развитие за пределами аудитории.'],

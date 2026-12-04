@@ -2,9 +2,9 @@
 
 ## Workflow and evidence
 
-The portfolio was developed with Codex in the shared workspace. The owner provided requirements, source context, supplied images and follow-up decisions. Codex inspected and edited the project, ran the build and browser checks, and prepared documentation. The exact model and dates of individual exchanges are not inferred. The original 317-line implementation prompt is identified in [T4](T4_Implementation.md). The exact first assistant output has not been recovered.
+The portfolio was developed with Codex in the shared workspace. The owner provided requirements, source context, supplied images and follow-up decisions. Codex inspected and edited the project, ran the build and browser checks, and prepared documentation. The local Codex session records identify the original 317-line implementation prompt and full first assistant response. The raw recovery includes 22 final answers and one interrupted exchange. The raw transcript is local and ignored by Git.
 
-The following entries quote real user messages and excerpts of the available assistant responses. They are an index for the AI evidence package. The full responses should be taken from the conversation export when assembling the submission PDF.
+The following entries quote real user messages and excerpts of the available assistant responses. They are an index for the AI evidence package. Use the recovered local transcript as the verbatim source for the permission-reviewed submission PDF.
 
 ### AI-01 — Handle unavailable screenshot originals
 
@@ -123,4 +123,4 @@ Codex checked scope and requirements against T1 and T2, inspected the current so
 | Corrected — Expense Tracker GitHub link | The assistant initially added the supplied URL to the wrong project context. The owner clarified that the project was unpublished. T2 removed the link, and TC-07 confirmed it was absent. |
 | Rejected — refined diagram layout | The assistant produced refined T3 diagrams. The owner explicitly requested a rollback, and the original PlantUML and SVG versions were restored. No reason for rejection was supplied. |
 
-**Evidence still needed for submission.** Export the verbatim full assistant responses for the selected exchanges into `03_AI_Evidence.pdf` and add the student’s own evaluation. Preserve the original implementation prompt referenced in T4. The original first output remains an evidence gap unless recovered.
+**Submission evidence.** The first AI response and original brief have been recovered. Assemble `03_AI_Evidence.pdf` from the permission-reviewed transcript and include the student’s evaluation. The [agentic code review](T7_Agentic_Code_Review.md) records the student’s implementation decisions and verification evidence.

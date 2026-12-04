@@ -35,6 +35,7 @@ id_ed25519*
 *.draft
 *.draft.*
 drafts/
+/docs/AI_Evidence_Full.md
 *.zip
 *.tar
 *.tar.gz

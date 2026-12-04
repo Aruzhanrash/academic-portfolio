@@ -4,7 +4,7 @@ A multilingual personal site built with React, TypeScript, Vite and Tailwind. Se
 
 ## Run locally
 
-Use Node.js 18 or later.
+Use Node.js 20.19+ on the 20.x line, or 22.12+ on a supported newer LTS line. The development server binds to loopback. Keep credentials outside the checkout and keep the raw AI evidence transcript local.
 
 ```sh
 npm ci

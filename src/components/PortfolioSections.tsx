@@ -39,6 +39,7 @@ export function SelectedWork({ text, language }: Props) {
           </ul>}
         <ul className="project-details">{project.details.map(detail => <li key={detail.en}>{detail[language]}</li>)}</ul>
         {project.technologies && <p className="project-tech">{project.technologies.join(' · ')}</p>}
+        {project.link?.status === 'maintenance' && <p className="project-notice">{text.maintenance}</p>}
         {project.link && <a className="text-link" href={project.link.url}>{text[project.link.kind]}</a>}
       </article>)}
     </div>

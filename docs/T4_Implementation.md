@@ -33,7 +33,7 @@ The existing `.gitignore` excludes `node_modules/`, `dist/`, `.npm-cache/`, `*.l
 2. **Earliest usable output.** The first update request already refers to an existing portfolio. It establishes that a site preceded that update, but the original assistant response and an unchanged snapshot of that first build were not located in the evidence reviewed. The earliest recoverable working output from the available record is the first update's local production build, documented by the assistant implementation response and its desktop, tablet and mobile captures. The captures still exist in the local temporary QA folder as `desktop.png`, `tablet.png` and `mobile.png`. The present `dist/` is a later build. In the evidence package, label the captures as the first update and record the missing initial output explicitly.
 3. **Later revisions.** The second brief added the full name, the supplied portrait and volunteering photos, and a sixth semester for upcoming courses. It removed the separate bookshelf and Sudoku game. Later changes refined the header, translations and image layouts. The T2 follow-up removed the incorrect Expense Tracker URL and expanded the privacy text. T3 documented the resulting implementation.
 
-The initial prompt is available in full. A complete original assistant response or original code snapshot, if recovered from the chat or a backup, would close the first-output gap. No previous commit IDs or development dates are inferred.
+The initial prompt is available in full. The later local evidence recovery includes the complete original assistant response and exact source-writing commands for the first implementation. The first iteration predates the initial Git commit and has no separate committed snapshot.
 
 ## 5. Production check
 
