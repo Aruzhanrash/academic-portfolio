@@ -20,6 +20,7 @@
   --terminal: #13233a;
   --menu-shadow: rgb(25 45 73 / 12%);
   --project-shadow: rgb(7 16 30 / 30%);
+  --scroll-progress: #a74354;
   --display: 'Roboto Condensed Variable', 'Arial Narrow', 'Liberation Sans Narrow', sans-serif;
   --gutter: clamp(1.3rem, 4.3vw, 4.6rem);
   color: var(--navy);
@@ -43,6 +44,7 @@
   --terminal: #101b2c;
   --menu-shadow: rgb(0 0 0 / 38%);
   --project-shadow: rgb(0 0 0 / 34%);
+  --scroll-progress: #b95868;
 }
 html { scroll-behavior: smooth; }
 body { margin: 0; }
@@ -50,6 +52,16 @@ a, button, select { -webkit-tap-highlight-color: transparent; }
 :focus-visible { outline: 2px solid var(--red); outline-offset: 5px; }
 [id] { scroll-margin-top: 5.5rem; }
 #main:focus { outline: none; }
+.scroll-progress {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 7;
+  height: 3px;
+  background: var(--scroll-progress);
+  pointer-events: none;
+  transform: scaleX(0);
+  transform-origin: left center;
+}
 .skip-link { position: fixed; top: 1rem; left: 1rem; z-index: 6; padding: .7rem; background: var(--white); transform: translateY(-250%); }
 .skip-link:focus { transform: translateY(0); }
 .site-shell { max-width: 92rem; padding: 0 2.8vw 2.8vw; margin: auto; }
@@ -97,6 +109,25 @@ h1 span { display: block; }
 .portrait img { display: block; width: 100%; height: auto; object-fit: contain; }
 .portrait figcaption { display: flex; justify-content: space-between; gap: .75rem; padding: .75rem 1rem; background: var(--inverse-surface); color: var(--inverse-text); font-size: .74rem; font-weight: 700; letter-spacing: .085em; text-transform: uppercase; }
 .hero-facts { grid-column: 1 / -1; display: flex; justify-content: space-between; flex-wrap: wrap; gap: .45rem 1rem; border-top: 1px solid var(--line); padding: .95rem 0; color: var(--muted); font-size: .75rem; font-weight: 750; letter-spacing: .08em; text-transform: uppercase; }
+@media (prefers-reduced-motion: no-preference) {
+  .hero-kicker, #hero-title, .student, .portrait img, .hero-intro, .hero-link {
+    animation: hero-enter .62s cubic-bezier(.22, 1, .36, 1) backwards;
+  }
+  #hero-title { animation-delay: .14s; }
+  .student { animation-delay: .28s; }
+  .portrait img { animation-delay: .42s; }
+  .hero-intro { animation-delay: .56s; }
+  .hero-link { animation-delay: .7s; }
+  .hero-link:focus {
+    /* Keep the entrance timeline running so it cannot restart on blur. */
+    opacity: 1 !important;
+    translate: none !important;
+  }
+}
+@keyframes hero-enter {
+  from { opacity: 0; translate: 0 8px; }
+  to { opacity: 1; translate: 0 0; }
+}
 .feature-spread { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: .9rem; }
 h2 { font-size: clamp(2.5rem, 5vw, 5rem); line-height: .93; overflow-wrap: anywhere; }
 h3 { font: 800 clamp(1.35rem, 2.4vw, 2rem)/1.1 var(--display); }

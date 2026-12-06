@@ -37,6 +37,7 @@ function App() {
   const menuButton = useRef<HTMLButtonElement>(null)
   const masthead = useRef<HTMLElement>(null)
   const main = useRef<HTMLElement>(null)
+  const scrollProgress = useRef<HTMLDivElement>(null)
   const text = copy[language]
   useSectionReveal(main)
 
@@ -54,28 +55,35 @@ function App() {
 
   useEffect(() => {
     const targets = navigation.map(([id]) => [id, document.getElementById(id)!] as const)
+    const scroller = document.scrollingElement ?? document.documentElement
     let frame = 0
 
-    function updateSection() {
+    function updateScroll() {
       frame = 0
+      const scrollRange = scroller.scrollHeight - scroller.clientHeight
+      const scrollPosition = scroller.scrollTop
+      const progress = scrollRange > 0 ? Math.min(1, Math.max(0, scrollPosition / scrollRange)) : 0
       const marker = (masthead.current?.getBoundingClientRect().bottom ?? 0) + 24
-      const bottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2
       let section: Section = 'top'
       for (const [id, element] of targets) {
         if (element.getBoundingClientRect().top <= marker) section = id
       }
-      setActiveSection(bottom ? 'contact' : section)
+      if (scrollProgress.current) scrollProgress.current.style.transform = `scaleX(${progress})`
+      setActiveSection(scrollPosition >= scrollRange - 2 ? 'contact' : section)
     }
 
     function scheduleUpdate() {
-      if (!frame) frame = requestAnimationFrame(updateSection)
+      if (!frame) frame = requestAnimationFrame(updateScroll)
     }
 
+    const resizeObserver = typeof ResizeObserver === 'function' ? new ResizeObserver(scheduleUpdate) : undefined
+    resizeObserver?.observe(document.documentElement)
     scheduleUpdate()
     window.addEventListener('scroll', scheduleUpdate, { passive: true })
     window.addEventListener('resize', scheduleUpdate)
     window.addEventListener('hashchange', scheduleUpdate)
     return () => {
+      resizeObserver?.disconnect()
       cancelAnimationFrame(frame)
       window.removeEventListener('scroll', scheduleUpdate)
       window.removeEventListener('resize', scheduleUpdate)
@@ -95,6 +103,7 @@ function App() {
   }, [language, text])
 
   return <>
+    <div className="scroll-progress" ref={scrollProgress} aria-hidden="true" />
     <a className="skip-link" href="#main">{text.skip}</a>
     <div className="site-shell" id="top" tabIndex={-1}>
       <header className="masthead" ref={masthead}>

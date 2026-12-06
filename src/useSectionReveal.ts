@@ -30,7 +30,7 @@ export function useSectionReveal(main: RefObject<HTMLElement>) {
       animations.clear()
     }
 
-    main.current.querySelectorAll('section').forEach(section => observer.observe(section))
+    main.current.querySelectorAll('section:not(.hero)').forEach(section => observer.observe(section))
     motion.addEventListener('change', stopAnimations)
     return () => {
       observer.disconnect()
