@@ -5,6 +5,8 @@ import { portfolio } from './content/portfolio'
 import { AcademicCatalogue } from './components/AcademicCatalogue'
 import { FuturePlans, SelectedWork, TechnicalSkills } from './components/PortfolioSections'
 import { Interests } from './components/Interests'
+import { Icon } from './components/Icon'
+import { useSectionReveal } from './useSectionReveal'
 import '@fontsource-variable/roboto-condensed'
 import './styles.css'
 
@@ -29,11 +31,26 @@ function initialLanguage(): Language {
 
 function App() {
   const [language, setLanguage] = useState(initialLanguage)
+  const [dark, setDark] = useState(() => document.documentElement.dataset.theme === 'dark')
   const [menuOpen, setMenuOpen] = useState(false)
   const [activeSection, setActiveSection] = useState<Section>('top')
   const menuButton = useRef<HTMLButtonElement>(null)
   const masthead = useRef<HTMLElement>(null)
+  const main = useRef<HTMLElement>(null)
   const text = copy[language]
+  useSectionReveal(main)
+
+  function toggleTheme() {
+    const theme = dark ? 'light' : 'dark'
+    document.documentElement.dataset.theme = theme
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#192D49' : '#101b2c')
+    setDark(!dark)
+    try {
+      localStorage.setItem('portfolio-theme', theme)
+    } catch {
+      // The theme still changes for the current page.
+    }
+  }
 
   useEffect(() => {
     const targets = navigation.map(([id]) => [id, document.getElementById(id)!] as const)
@@ -99,12 +116,17 @@ function App() {
             </li>)}
           </ul>
         </nav>
-        <div className="languages flex items-center" role="group" aria-label={text.language}>
-          {languages.map(option => <button type="button" key={option} lang={option} aria-pressed={language === option} onClick={() => setLanguage(option)}>{languageLabels[option]}</button>)}
+        <div className="header-preferences">
+          <div className="languages flex items-center" role="group" aria-label={text.language}>
+            {languages.map(option => <button type="button" key={option} lang={option} aria-pressed={language === option} onClick={() => setLanguage(option)}>{languageLabels[option]}</button>)}
+          </div>
+          <button className="theme-toggle" type="button" aria-label={text.darkMode} aria-pressed={dark} onClick={toggleTheme}>
+            <Icon name={dark ? 'sun' : 'moon'} />
+          </button>
         </div>
       </header>
 
-      <main id="main" tabIndex={-1}>
+      <main id="main" ref={main} tabIndex={-1}>
         <section className="hero paper" aria-labelledby="hero-title">
           <div className="hero-copy">
             <p className="eyebrow hero-kicker"><span aria-hidden="true" />{text.edition}</p>

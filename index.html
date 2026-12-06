@@ -5,6 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#192D49" />
     <meta name="description" content="Rashit Aruzhan’s academic portfolio. Information Systems at Kazakh-British Technical University." />
+    <script>
+      try {
+        if (localStorage.getItem('portfolio-theme') === 'dark') {
+          document.documentElement.dataset.theme = 'dark'
+          document.querySelector('meta[name="theme-color"]').content = '#101b2c'
+        }
+      } catch {
+        // Keep the default light theme when storage is unavailable.
+      }
+    </script>
     <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
     <title>Rashit Aruzhan | Academic Portfolio</title>
   </head>

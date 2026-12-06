@@ -36,6 +36,7 @@ const ru: typeof en = {
 }
 
 const labels = {
+  darkMode: ['Dark mode', 'Қараңғы режим', 'Тёмный режим'],
   navigation: ['Main navigation', 'Негізгі навигация', 'Основная навигация'],
   sections: ['Menu', 'Мәзір', 'Меню'],
   navAbout: ['About', 'Мен туралы', 'Обо мне'],
